@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login AlterEgo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Estilo para el modal */
+        #error-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: #045537; padding: 30px; border-radius: 30px; width: 90%; max-width: 300px; text-align: center; color: white; position: relative; }
+        .close-btn { position: absolute; top: 15px; right: 20px; cursor: pointer; font-size: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="registration-card">
+        <div style="margin-bottom: 20px;">
+            <a href="../index.html" style="color: white; text-decoration: none; font-size: 16px;">
+                <i class="fa-solid fa-arrow-left"></i> 
+            </a>
+        </div>
+
+        <div class="logo-area">
+            <img src="../archivos/A.E BLANCO.png" alt="Logo">
+        </div>
+        <hr class="divider">
+
+        <form id="form-login" class="reg-form">
+            <div class="field-group">
+                <label>TIPO DE DOCUMENTO</label>
+                <select class="input-item" id="login-tipo">
+                    <option>DNI</option><option>CE</option><option>PASAPORTE</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label>NÚMERO DE DOCUMENTO</label>
+                <input type="text" class="input-item" id="login-dni" placeholder="Ingresa tu número" required>
+            </div>
+            
+            <div class="center-wrapper">
+                <button type="submit" class="btn-submit">CONSULTAR</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="error-modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="document.getElementById('error-modal').style.display='none'">&times;</span>
+        <p style="margin-bottom: 20px;">Usuario incorrecto o no registrado.</p>
+        <a href="../index.html" style="color: #04d382; font-weight: bold; text-decoration: none;">REGÍSTRESE AQUÍ</a>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+    const firebaseConfig = { 
+        apiKey: "AIzaSyBXiHQc-Rt9lhRKx8dU7pLa84CWOnjmpvY",
+        authDomain: "canje-2b137.firebaseapp.com",
+        projectId: "canje-2b137",
+        storageBucket: "canje-2b137.firebasestorage.app",
+        messagingSenderId: "687835222069",
+        appId: "1:687835222069:web:98ca5473763c883d75217c"
+    };
+
+    const db = getFirestore(initializeApp(firebaseConfig));
+
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // 1. Obtenemos el tipo seleccionado y el número ingresado
+        const tipo = document.getElementById('login-tipo').value;
+        const dni = document.getElementById('login-dni').value;
+        
+        // 2. Construimos el ID EXACTAMENTE igual que en el registro (TIPO_NUMERO)
+        const idBusqueda = `${tipo}_${dni}`;
+        
+        try {
+            console.log("Buscando usuario con ID:", idBusqueda); // Para verificar en consola F12
+            const docSnap = await getDoc(doc(db, "usuarios", idBusqueda));
+            
+            if (docSnap.exists()) {
+                // 3. Redirigimos enviando el ID completo
+                window.location.href = `perfil.html?dni=${idBusqueda}`;
+            } else {
+                document.getElementById('error-modal').style.display = 'flex';
+            }
+        } catch (error) {
+            console.error("Error al iniciar sesión:", error);
+            alert("Error de conexión, intenta de nuevo.");
+        }
+    });
+</script>
+</body>
+</html>

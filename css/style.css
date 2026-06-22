@@ -1,0 +1,165 @@
+/* --- REGISTRO Y BASE --- */
+* { margin:0; padding:0; box-sizing:border-box; font-family: sans-serif; }
+
+body {
+    background: linear-gradient(135deg, #0d0d0d 0%, #045537 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.registration-card {
+    background: rgba(4, 85, 55, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    padding: 30px;
+    color: white;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.logo-area { text-align: center; margin-bottom: 20px; }
+.logo-area img { max-width: 120px; }
+
+.divider { border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 25px; }
+
+.field-group { margin-bottom: 15px; }
+.field-group label { font-size: 10px; font-weight: 700; color: #04d382; margin-bottom: 5px; display: block; }
+
+.input-item {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    background: rgba(0,0,0,0.2);
+    color: white;
+    font-size: 14px;
+    height: 42px;
+}
+
+.row-flex { display: flex; gap: 10px; justify-content: center; }
+.country-select { width: 30% !important; }
+
+/* --- BOTONES --- */
+.center-wrapper { display: flex; justify-content: center; width: 100%; margin-top: 10px; }
+
+.btn-submit {
+    width: 100%;
+    padding: 0 16px;
+    height: 42px;
+    background: #000;
+    border: 1px solid #04d382;
+    border-radius: 8px;
+    color: #04d382;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-submit:hover { background: #222; }
+
+/* --- PERFIL Y MODAL --- */
+.profile-area { text-align: center; color: white; margin: 20px 0; }
+
+.avatar-circle { 
+    width: 90px; height: 90px; border-radius: 20px; 
+    margin: 0 auto 10px; border: 3px solid rgba(255,255,255,0.2); 
+    background-size: cover; background-position: center;
+}
+
+.points-badge { font-size: 1.2rem; font-weight: bold; color: #04d382; margin-top: 10px; }
+
+.actions-panel { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+
+.dropdown { position: relative; display: inline-block; }
+
+.dropdown-content { 
+    display: none; position: absolute; right: 0; 
+    background: rgba(4, 85, 55, 0.95); min-width: 120px; 
+    border-radius: 12px; z-index: 10; padding: 5px; 
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.dropdown-content a { color: white; text-decoration: none; display: block; padding: 8px 10px; font-size: 13px; }
+
+/* --- MODAL GLASS --- */
+.modal-glass { 
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); 
+    z-index: 200; justify-content: center; align-items: center; 
+}
+
+.modal-card { 
+    background: rgba(4, 85, 55, 0.9); backdrop-filter: blur(20px); 
+    padding: 30px; border-radius: 30px; width: 90%; max-width: 300px; 
+    text-align: center; border: 1px solid rgba(255,255,255,0.2); color: white;
+}
+
+/* --- ESTILO DE DATOS COMPACTOS (GLASS) --- */
+.glass-data-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 15px auto;
+    display: inline-block;
+    text-align: left;
+    color: #fff;
+    min-width: 250px;
+}
+
+.data-row {
+    display: flex;
+    justify-content: flex-start;
+    margin: 6px 0;
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+.data-label { color: #aaa; width: 90px; flex-shrink: 0; }
+.data-value { color: #fff; font-weight: bold; margin-left: 5px; }
+
+/* --- ADMINISTRADOR --- */
+.admin-table { width: 100%; border-collapse: collapse; margin-top: 20px; color: white; }
+.admin-table th { color: #04d382; text-align: left; padding: 10px; font-size: 12px; text-transform: uppercase; }
+.admin-table td { padding: 15px 10px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+/* --- SELECTORES PERSONALIZADOS --- */
+.custom-select { position: relative; width: 100%; user-select: none; cursor: pointer; }
+.select-selected { background: rgba(0,0,0,0.3); padding: 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); color: white; text-align: center; height: 42px; display: flex; align-items: center; justify-content: center; }
+.select-items { position: absolute; top: 110%; left: 0; right: 0; z-index: 99; background: rgba(4, 85, 55, 0.95); backdrop-filter: blur(10px); border-radius: 15px; border: 1px solid #04d382; overflow: hidden; display: none; }
+.select-items div { padding: 12px; color: white; cursor: pointer; text-align: center; }
+.select-items div:hover { background: rgba(255,255,255,0.1); } 
+
+/* --- ESTILOS ADICIONALES PARA ALINEACIÓN COMPACTA --- */
+/* Esta sección mantiene tu archivo completo y asegura que todo lo anterior no se rompa */
+.admin-table tbody tr:nth-child(4n+1) { background: rgba(255, 255, 255, 0.05); }
+.admin-table tbody tr:nth-child(4n+3) { background: rgba(0, 0, 0, 0.2); }
+.admin-table tbody tr:hover { background: rgba(4, 85, 55, 0.3) !important; cursor: pointer; }
+.glass-table-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 15px;
+    margin-top: 20px;
+    overflow: hidden;
+}

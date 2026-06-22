@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Contenedor Glass para la tabla */
+        .glass-table-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 15px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        /* Estilos de fila sombreada y oscura */
+        .admin-table tbody tr {
+            transition: background 0.3s;
+        }
+        .admin-table tbody tr:nth-child(4n+1) { background: rgba(255, 255, 255, 0.05); } /* Fila clara */
+        .admin-table tbody tr:nth-child(4n+3) { background: rgba(0, 0, 0, 0.2); }      /* Fila oscura */
+        .admin-table tbody tr:hover { background: rgba(4, 85, 55, 0.3) !important; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="registration-card">
+        <div class="logo-area">
+            <img src="../archivos/A.E BLANCO.png" alt="Logo">
+        </div>
+        <hr class="divider">
+        
+        <h3 style="color:#04d382; margin-bottom:15px; text-align:center;">Clientes</h3>
+
+        <div class="row-flex" style="margin-bottom: 20px;">
+            <select id="search-tipo" class="input-item country-select">
+                <option>DNI</option><option>CE</option><option>PASAPORTE</option>
+            </select>
+            <input type="text" id="search-dni" class="input-item" placeholder="N° Documento">
+            <button class="btn-submit" style="margin:0; width:auto;" onclick="window.ejecutarBusqueda()">BUSCAR</button>
+            <button class="btn-submit" style="margin:0; width:auto; background:#ff4d4d;" onclick="window.ejecutarLimpiar()">X</button>
+        </div>
+
+        <div class="glass-table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Doc</th>
+                        <th>Pts</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-usuarios">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+    import { listarTodos, buscarCliente, limpiarBusqueda, toggleHistorial } from "../js/script.js";
+
+    const firebaseConfig = { 
+        apiKey: "AIzaSyBXiHQc-Rt9lhRKx8dU7pLa84CWOnjmpvY",
+        authDomain: "canje-2b137.firebaseapp.com",
+        projectId: "canje-2b137",
+        storageBucket: "canje-2b137.firebasestorage.app",
+        messagingSenderId: "687835222069",
+        appId: "1:687835222069:web:98ca5473763c883d75217c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    
+    // Asignación de la DB al objeto global 'window'
+    window.db = db; 
+
+    // Vinculación segura de funciones globales
+    window.listarTodos = listarTodos;
+    window.toggleHistorial = toggleHistorial;
+    
+    // Wrappers para asegurar que tengan acceso al db local
+    window.ejecutarBusqueda = () => buscarCliente(window.db);
+    window.ejecutarLimpiar = () => limpiarBusqueda(window.db);
+
+    // Cargar lista al iniciar
+    window.onload = () => listarTodos(db);
+</script>
+</body>
+</html>
